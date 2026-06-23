@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      button {
+        padding: 10px 20px;
+        margin: 10px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      #startColor,
+      #stopColor {
+        background-color: rgb(221, 133, 133);
+        color: white;
+      }
+    </style>
+  </head>
+
+  <body>
+    <button id="startColor">Tap</button>
+    <button id="stopColor">Stop</button>
+
+    <script>
+      var intervalId;
+
+      function startColor() {
+        intervalId = setInterval(function () {
+          var r = Math.floor(Math.random() * 256);
+          var g = Math.floor(Math.random() * 256);
+          var b = Math.floor(Math.random() * 256);
+
+          document.body.style.backgroundColor =
+            "rgb(" + r + "," + g + "," + b + ")";
+        }, 1000);
+      }
+
+      function stopColor() {
+        clearInterval(intervalId);
+      }
+
+      document.getElementById("startColor").addEventListener("click", startColor);
+      document.getElementById("stopColor").addEventListener("click", stopColor);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: rgb(164, 128, 128);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .todo-container {
+        background: #fff;
+        width: 350px;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .todo-container h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      .todo-item {
+        display: flex;
+        align-items: center;
+        background: #f5f6fa;
+        margin-bottom: 12px;
+        padding: 12px 15px;
+        border-radius: 10px;
+        transition: 0.3s;
+      }
+
+      .todo-item:hover {
+        background: #eef1ff;
+        transform: scale(1.02);
+      }
+
+      .todo-item input {
+        display: none;
+      }
+
+      .checkmark {
+        width: 22px;
+        height: 22px;
+        border: 2px solid #667eea;
+        border-radius: 6px;
+        margin-right: 12px;
+        position: relative;
+        cursor: pointer;
+      }
+
+      .todo-item input:checked + .checkmark {
+        background: #667eea;
+      }
+
+      .todo-item input:checked + .checkmark::after {
+        content: "✔";
+        color: #fff;
+        position: absolute;
+        top: -2px;
+        left: 4px;
+        font-size: 16px;
+      }
+
+      .text {
+        font-size: 16px;
+        color: #333;
+        transition: 0.3s;
+      }
+
+      .todo-item input:checked ~ .text {
+        text-decoration: line-through;
+        color: #999;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="todo-container">
+      <h2>📝 Just Do It</h2>
+
+      <div style="display: flex; gap: 10px; margin-bottom: 20px">
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="Add new task..."
+          style="
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+          "
+        />
+        <button
+          id="addTaskBtn"
+          style="
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: #fff;
+            cursor: pointer;
+          "
+        >
+          Add
+        </button>
+      </div>
+
+      <div id="todoList"></div>
+
+      <label class="todo-item">
+        <input type="checkbox" />
+        <span class="checkmark"></span>
+        <span class="text">Wake up early</span>
+      </label>
+
+      <label class="todo-item">
+        <input type="checkbox" />
+        <span class="checkmark"></span>
+        <span class="text">Exercise for 30 minutes</span>
+      </label>
+
+      <label class="todo-item">
+        <input type="checkbox" />
+        <span class="checkmark"></span>
+        <span class="text">Complete class work</span>
+      </label>
+
+      <label class="todo-item">
+        <input type="checkbox" />
+        <span class="checkmark"></span>
+        <span class="text">Write a diary</span>
+      </label>
+
+      <label class="todo-item">
+        <input type="checkbox" />
+        <span class="checkmark"></span>
+        <span class="text">Sleep on time</span>
+      </label>
+    </div>
+    <script src="domm.js"></script>
+    <!-- <script src="script.js"></script> -->
+  </body>
+</html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(to right, #ffb6d9, #ffd6ec);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .container {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        width: 300px;
+        position: relative;
+      }
+
+      .container h2 {
+        color: #ff4da6;
+        margin-bottom: 20px;
+      }
+
+      .container::before {
+        content: "👑";
+        font-size: 40px;
+        position: absolute;
+        top: -25px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #ff4da6;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      input {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 25px;
+        border: 1px solid #ff99cc;
+        outline: none;
+        text-align: center;
+      }
+
+      input:focus {
+        border-color: #ff4da6;
+        box-shadow: 0 0 5px #ff99cc;
+      }
+
+      button {
+        background: linear-gradient(to right, #ff4da6, #ff80bf);
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      #error {
+        margin-top: 10px;
+        font-size: 14px;
+        font-weight: bold;
+      }
+
+      #appSection {
+        display: none;
+        text-align: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- LOGIN SECTION -->
+    <div class="container" id="loginSection">
+      <h2>Login</h2>
+      <input type="text" id="username" placeholder="Username" /><br />
+      <input type="password" id="password" placeholder="Password" /><br />
+      <button onclick="login()">Login</button>
+      <p id="error"></p>
+    </div>
+
+    <!-- PRINCESS SEARCH SECTION -->
+    <div id="appSection">
+      <h2>Princess Profile Search</h2>
+      <input type="text" id="searchInput" placeholder="Enter princess name" />
+      <button onclick="searchprincess()">Search</button>
+
+      <div id="result"></div>
+    </div>
+     </body>
+
+    <script>
+      // Hardcoded Credentials
+      const validUsername = "shayla";
+      const validPassword = "2228";
+
+      // Princess JSON Data
+      const princess = [
+        {
+          name: "Cinderella",
+          image: "cinderella.jpg",
+          description:
+            "A kind-hearted girl who finds happiness with the help of her Fairy Godmother.",
+          tagline: "A dream is a wish your heart makes.",
+        },
+        {
+          name: "Snow White",
+          image: "snowwhite.png",
+          description:
+            "The first Disney princess known for her kindness and beauty.",
+          tagline: "The fairest of them all.",
+        },
+        {
+          name: "Ariel",
+          image: "Ariel.jpg",
+          description: "A curious mermaid princess who dreams of life on land.",
+          tagline: "Part of your world.",
+        },
+        {
+          name: "Belle",
+          image: "belle.jpg",
+          description: "An intelligent and brave young woman who loves books.",
+          tagline: "Beauty is found within.",
+        },
+      ];
+
+      // Login Function
+
+      // const validUsername = "shayla";
+      // const validPassword = "2228";
+
+      function login() {
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const errorText = document.getElementById("error");
+
+        if (username === validUsername && password === validPassword) {
+          document.getElementById("loginSection").style.display = "none";
+          document.getElementById("appSection").style.display = "block";
+          errorText.innerText = ""; // clear old error
+        } else {
+          errorText.innerText = "Invalid Username or Password";
+          errorText.style.color = "red";
+        }
+      }
+
+      // Search Function
+
+      function searchprincess() {
+        const searchValue = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+
+        const hero = princess.find((h) => h.name.toLowerCase() === searchValue);
+
+        const resultDiv = document.getElementById("result");
+
+        if (hero) {
+          resultDiv.innerHTML = `
+        <h3>${hero.name}</h3>
+        <img src="${hero.image}" width="200">
+        <p><strong>Description:</strong> ${hero.description}</p>
+        <p><strong>Tagline:</strong> ${hero.tagline}</p>`;
+        } else {
+          resultDiv.innerHTML = "<p style='color:red;'>Princess not found!</p>";
+        }
+      }
+    </script>
+ 
+</html>

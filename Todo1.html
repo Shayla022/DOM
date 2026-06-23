@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wish List</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #85a9a9;
+      }
+
+      .container {
+        width: 80%;
+        margin: 80px auto;
+        background: #b7c7d9;
+        padding: 40px;
+        border: 5px solid;
+        display: flex;
+      }
+
+      .left {
+        width: 65%;
+        background: #f2f2f2;
+        padding: 15px;
+        margin-right: 20px;
+      }
+
+      .left h2 {
+        background: #9fb6d9;
+        padding: 10px;
+        margin: -15px -15px 15px -15px;
+      }
+
+      .item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px;
+        border-bottom: 1px solid #ccc;
+      }
+
+      .delete-btn {
+        background: #d9534f;
+        border: none;
+        color: white;
+        padding: 5px 10px;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+
+      .right {
+        width: 35%;
+      }
+
+      .right h2 {
+        margin-bottom: 10px;
+      }
+
+      .right input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        box-sizing: border-box;
+      }
+
+      .right button {
+        width: 30%;
+        padding: 10px;
+        background: #333;
+        color: white;
+        border: none;
+        cursor: pointer;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Left Side -->
+      <div class="left">
+        <h2>Wish List</h2>
+
+        <div class="item">
+          <span>Item 1</span>
+          <button class="delete-btn">X</button>
+        </div>
+        <div class="item">
+          <span>Item 2</span>
+          <button class="delete-btn">X</button>
+        </div>
+        <div class="item">
+          <span>Item 3</span>
+          <button class="delete-btn">X</button>
+        </div>
+        <div class="item">
+          <span>Item 4</span>
+          <button class="delete-btn">X</button>
+        </div>
+      </div>
+
+      <!-- Right Side -->
+      <div class="right">
+        <h2>Add Items</h2>
+        <input type="text" placeholder="Type Here..." />
+        <button>Click</button>
+        <input type="text" placeholder="Search Items..." />
+      </div>
+    </div>
+    <script src="dom.js"></script>
+    <!-- <script src="script.js"></script> -->
+  </body>
+</html>
